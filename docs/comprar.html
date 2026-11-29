@@ -83,7 +83,7 @@ footer a{color:#9aa2ae}
 @media(max-width:520px){main{padding-top:2vh}.card{padding:22px;border-radius:24px}.inc{grid-template-columns:1fr}.steps li span{display:none}.steps{margin:28px 0 18px}.prod{flex-direction:column;gap:10px}.prod .pv{font-size:26px}.sum .tot{flex-wrap:wrap;gap:4px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
-</head>
+<script data-goatcounter="https://neotec.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script><script>window.NEO_EV=function(n){try{if(window.goatcounter&&goatcounter.count)goatcounter.count({path:'evento/'+n,title:n,event:true})}catch(e){}};</script></head>
 <body>
 <header><a class="logo" href="./">NEO</a><a class="back" href="./#oferta">← Voltar ao site</a></header>
 <main id="comprar">
@@ -143,7 +143,7 @@ var nome=$('ck-nome'),email=$('ck-email'),cel=$('ck-cel'),err=$('err'),cur=1;
 function show(n,back){[1,2,3].forEach(function(k){var p=$('p'+k);p.classList.toggle('on',k===n);p.classList.toggle('bk',k===n&&!!back)});
  document.querySelectorAll('.steps li[data-s]').forEach(function(li){var s=+li.dataset.s;li.classList.toggle('on',s===n);li.classList.toggle('ok',s<n)});
  document.querySelectorAll('.steps .bar').forEach(function(b,i){b.classList.toggle('ok',i+1<n)});
- cur=n;var t=document.querySelector('.steps');if(t.getBoundingClientRect().top<0)t.scrollIntoView({behavior:'smooth',block:'start'});
+ NEO_EV('checkout-passo-'+n); cur=n;var t=document.querySelector('.steps');if(t.getBoundingClientRect().top<0)t.scrollIntoView({behavior:'smooth',block:'start'});
  var h=$('p'+n).querySelector('h2');if(h&&n>1){h.setAttribute('tabindex','-1');h.focus({preventScroll:true})}}
 // máscara do WhatsApp
 cel.addEventListener('input',function(){var d=cel.value.replace(/\D/g,'').slice(0,13),o=d;
@@ -160,6 +160,7 @@ $('p1').addEventListener('submit',function(e){e.preventDefault();
  $('wa').href='https://wa.me/5534998667111?text='+encodeURIComponent('Olá! Já paguei o NEO (R$ 74,90).\nNome: '+nome.value.trim()+'\nE-mail: '+email.value.trim()+'\nWhatsApp: '+cel.value.trim()+'\nPEDIDO DE CHAVE DE ATIVAÇÃO');
  show(2)});
 [nome,email].forEach(function(el,i){el.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();[email,cel][i].focus()}})});
+$('pay').addEventListener('click',function(){NEO_EV('clique-pagar-mercadopago')});$('wa').addEventListener('click',function(){NEO_EV('clique-ja-paguei-whatsapp')});
 document.querySelectorAll('[data-go]').forEach(function(b){b.addEventListener('click',function(){show(+b.dataset.go,b.hasAttribute('data-back'))})});
 })();
 </script>
